@@ -3,6 +3,9 @@ services:
     image: ghcr.io/hwaterke/monizze-transaction-exporter:latest
     container_name: monizze
     restart: unless-stopped
+    # Node as PID 1 ignores SIGTERM, so without an init every stop waits out the
+    # 10 s timeout and ends in a SIGKILL.
+    init: true
     environment:
       - TZ=Europe/Brussels
     volumes:

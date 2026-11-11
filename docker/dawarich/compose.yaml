@@ -72,6 +72,9 @@ services:
     entrypoint: web-entrypoint.sh
     command: ["bin/rails", "server", "-p", "3000", "-b", "::"]
     restart: unless-stopped
+    # Puma needs more than 10 s to stop its workers, longer when Redis and the
+    # database stop at the same moment (a guest shutdown ignores depends_on).
+    stop_grace_period: 30s
     environment:
       RAILS_ENV: ${RAILS_ENV:-production}
       ### To run under a non-root user, set PUID/PGID here (do NOT use `user:`).
@@ -137,6 +140,8 @@ services:
     entrypoint: sidekiq-entrypoint.sh
     command: ["sidekiq"]
     restart: unless-stopped
+    # Sidekiq waits up to 25 s for running jobs; the default 10 s cuts it off.
+    stop_grace_period: 30s
     environment:
       RAILS_ENV: ${RAILS_ENV:-production}
       ### To run under a non-root user, set PUID/PGID here (do NOT use `user:`).

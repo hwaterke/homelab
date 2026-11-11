@@ -42,6 +42,9 @@ services:
     # https://docs.paperless-ngx.com/migration-v3/
     image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0
     restart: unless-stopped
+    # Holds the SQLite database; the default 10 s is too short and ends in a
+    # SIGKILL at every stop.
+    stop_grace_period: 60s
     depends_on:
       - broker
       - gotenberg
