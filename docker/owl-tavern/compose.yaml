@@ -1,0 +1,18 @@
+services:
+  owl-tavern:
+    # Built and pushed by CI, never built here. OWL_TAVERN_TAG overrides the tag to
+    # roll back to an earlier build; leaving it unset follows the newest one.
+    image: ${REGISTRY}/harold/owl-tavern:${OWL_TAVERN_TAG:-latest}
+    container_name: owl-tavern
+    restart: unless-stopped
+    # Node as PID 1 ignores SIGTERM, so without an init every stop waits out the
+    # 10 s timeout.
+    init: true
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      PASSPHRASE_HASH: ${PASSPHRASE_HASH:?set in .env}
+    ports:
+      - "8082:3000"
+    volumes:
+      - ./appdata:/data
