@@ -13,7 +13,7 @@ services:
 
   mosquitto:
     container_name: mosquitto
-    image: eclipse-mosquitto:2
+    image: eclipse-mosquitto:2.1.4
     restart: unless-stopped
     environment:
       - TZ=${TZ}
@@ -37,7 +37,7 @@ services:
 
   zigbee2mqtt:
     container_name: zigbee2mqtt
-    image: koenkk/zigbee2mqtt
+    image: koenkk/zigbee2mqtt:2.14.4
     environment:
       - TZ=${TZ}
       - ZIGBEE2MQTT_CONFIG_MQTT_SERVER=${ZIGBEE2MQTT_CONFIG_MQTT_SERVER}
