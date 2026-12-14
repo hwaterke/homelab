@@ -27,11 +27,20 @@ services:
 
   matter-server:
     container_name: matter-server
-    image: ghcr.io/home-assistant-libs/python-matter-server:8.1.0
+    image: ghcr.io/matter-js/matterjs-server:1.6.1
     restart: unless-stopped
     # Matter needs IPv6 and mDNS on the LAN to reach Thread nodes through the
     # border router; bridged networking would break both.
     network_mode: host
+    read_only: true
+    # The server flushes its storage on shutdown; the default 10s can cut that short.
+    stop_grace_period: 60s
+    environment:
+      # This host also has Docker bridges; auto-detection could pick one that
+      # cannot reach the Thread nodes.
+      - PRIMARY_INTERFACE=eth0
+      # The border router serves its REST API on 8080, not the default 8081.
+      - THREAD_REST_PROBE_PORT=8080
     volumes:
       - ./appdata/matter-server:/data
 
