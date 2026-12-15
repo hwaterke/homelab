@@ -43,6 +43,10 @@ services:
       - THREAD_REST_PROBE_PORT=8080
       # Home Assistant on this host is the only client.
       - LISTEN_ADDRESS=::1,127.0.0.1
+      # Devices with a Time Synchronization cluster take their clock from the controller.
+      - ENABLE_TIME_SYNC=true
+      # Local time and DST on those devices.
+      - TZ=${TZ}
     volumes:
       - ./appdata/matter-server:/data
 
