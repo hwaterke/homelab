@@ -40,7 +40,7 @@ services:
   webserver:
     # Pinned for controlled upgrades. v3 has breaking changes, see
     # https://docs.paperless-ngx.com/migration-v3/
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.1
     restart: unless-stopped
     # Holds the SQLite database; the default 10 s is too short and ends in a
     # SIGKILL at every stop.
@@ -84,7 +84,7 @@ services:
       PAPERLESS_AI_LLM_EMBEDDING_MODEL: intfloat/multilingual-e5-small
 
   gotenberg:
-    image: docker.io/gotenberg/gotenberg:8.37
+    image: docker.io/gotenberg/gotenberg:8.38
     restart: unless-stopped
 
     # The gotenberg chromium route is used to convert .eml files. We do not
@@ -92,7 +92,7 @@ services:
     command:
       - "gotenberg"
       - "--chromium-disable-javascript=true"
-      - "--chromium-allow-list=file:///tmp/.*"
+      - "--chromium-allow-list=^file:///tmp/.*"
 
   tika:
     image: docker.io/apache/tika:3.3.1.0
