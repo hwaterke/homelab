@@ -41,6 +41,8 @@ services:
       - PRIMARY_INTERFACE=eth0
       # The border router serves its REST API on 8080, not the default 8081.
       - THREAD_REST_PROBE_PORT=8080
+      # Home Assistant on this host is the only client.
+      - LISTEN_ADDRESS=::1,127.0.0.1
     volumes:
       - ./appdata/matter-server:/data
 
