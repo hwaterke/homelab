@@ -82,6 +82,8 @@ services:
       IMMICH_URL: http://immich-server:2283/api
       MACHINE_LEARNING_URL: http://immich-machine-learning:3003
       COMFYUI_WORKFLOWS_DIR: /comfy-workflows
+      # The folders the content index covers, mounted below.
+      BLACKSMITH_PHOTO_SHARES: /photos-archive
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ./appdata/blacksmith-data:/blacksmith-data
