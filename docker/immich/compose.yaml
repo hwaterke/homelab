@@ -11,8 +11,9 @@ services:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - ${UPLOAD_LOCATION}:/data
       - /etc/localtime:/etc/localtime:ro
-      # Mount the photo library from the NAS
+      # Mount the photo library and the phone backups from the NAS
       - /photos-archive:/photos-archive:ro
+      - /photos-iphone:/photos-iphone:ro
     env_file:
       - .env
     ports:
@@ -83,7 +84,12 @@ services:
       MACHINE_LEARNING_URL: http://immich-machine-learning:3003
       COMFYUI_WORKFLOWS_DIR: /comfy-workflows
       # The folders the content index covers, mounted below.
-      BLACKSMITH_PHOTO_SHARES: /photos-archive
+      BLACKSMITH_PHOTO_SHARES: /photos-archive,/photos-iphone
+      # The one of these that the phone's backups go to.
+      BLACKSMITH_BACKUP_SHARE: /photos-iphone
+      # Decides the names of backed up videos that only have a UTC time, and when
+      # the nightly work starts.
+      TZ: Europe/Brussels
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ./appdata/blacksmith-data:/blacksmith-data
@@ -91,6 +97,8 @@ services:
       # Easiest: mount it at the identical path Immich uses (no translation needed).
       - ${UPLOAD_LOCATION}:/data
       - /photos-archive:/photos-archive:ro
+      # The only photo folder Blacksmith may write to.
+      - /photos-iphone:/photos-iphone
     ports:
       - 3001:3000
     depends_on:
